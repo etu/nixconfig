@@ -16,6 +16,19 @@
     # This is default, but nice to make it clear in here.
     services.openssh.settings.PermitRootLogin = "prohibit-password";
 
+    # Host keys: the nixpkgs default minus RSA, which nothing uses
+    # (pubkeys.nix and the agenix secrets only use the ed25519 keys).
+    services.openssh.hostKeys = [
+      {
+        path = "/etc/ssh/ssh_host_ed25519_key";
+        type = "ed25519";
+      }
+      {
+        path = "/etc/ssh/ssh_host_mldsa44_ed25519_key";
+        type = "mldsa44-ed25519";
+      }
+    ];
+
     # Enable mosh.
     programs.mosh.enable = true;
 
@@ -24,15 +37,14 @@
     # right path to make it to work as it would be in the right place.
     age.identityPaths = [
       "${config.etu.dataPrefix}/etc/ssh/ssh_host_ed25519_key"
-      "${config.etu.dataPrefix}/etc/ssh/ssh_host_rsa_key"
     ];
 
     # Persistence of ssh key files
     etu.base.zfs.system.files = [
-      "/etc/ssh/ssh_host_rsa_key"
-      "/etc/ssh/ssh_host_rsa_key.pub"
       "/etc/ssh/ssh_host_ed25519_key"
       "/etc/ssh/ssh_host_ed25519_key.pub"
+      "/etc/ssh/ssh_host_mldsa44_ed25519_key"
+      "/etc/ssh/ssh_host_mldsa44_ed25519_key.pub"
     ];
 
     # Add known hosts for all of my systems that I access remotely so
