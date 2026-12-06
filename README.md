@@ -84,7 +84,9 @@ settings and caches (with weekly garbage collection and daily store
 optimisation), the git revision for `darwin-version`, dark mode, an auto-hiding Dock without recent apps, battery percentage and Bluetooth in the menu bar, Caps Lock remapped
 to Control, faster key repeat, Touch ID for `sudo` (also inside tmux), the command line tools (including NUR tools), aspell and hunspell with English and Swedish dictionaries (for Emacs' flyspell),
 Tailscale (`tailscaled` as a launchd daemon; log in once with
-`sudo tailscale up`), fish (in `/etc/shells`; set as login shell once with
+`sudo tailscale up`), Homebrew casks and formulae through nix-darwin's
+`homebrew` module (Homebrew itself is installed once by hand from
+<https://brew.sh>), fish (in `/etc/shells`; set as login shell once with
 `chsh`), Emacs with its overlay and fonts, Claude Code, VS Code, OpenSCAD, the AeroSpace tiling
 window manager (sway-like bindings on Alt, see `modules/darwin/graphical/aerospace`),
 and the shared `emacs`, `fish`, `ghostty`, `git`, `htop` and `tmux`
@@ -187,7 +189,7 @@ uutils projects (sed and so on) aren't used yet.
 
 **`modules/darwin/`** — nix-darwin modules, mirroring `modules/nixos/` and
 its `etu.*` option names (so shared home modules reading `osConfig.etu.*`
-work on macOS too): `base` (emacs, fish, htop, nix with remote builds on
+work on macOS too): `base` (emacs, fish, homebrew, htop, nix with remote builds on
 `server-main-elis`, packages, spell, ssh, system defaults,
 tailscale, tmux), `development` (claude-code, direnv, git, vscode), `graphical` (AeroSpace, fdm-printing,
 Ghostty, theme fonts), `user`.

@@ -6,6 +6,7 @@
   imports = [
     ./emacs
     ./fish
+    ./homebrew
     ./htop
     ./nix
     ./packages

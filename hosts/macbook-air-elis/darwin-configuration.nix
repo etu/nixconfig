@@ -34,6 +34,20 @@
     # Use zoxide for cd in fish.
     base.fish.enableUserZoxideCd = true;
 
+    # Homebrew for apps nixpkgs lacks, see modules/darwin/base/homebrew.
+    base.homebrew = {
+      enable = true;
+      taps = [
+        {
+          name = "fltman/tap";
+          trusted = true;
+        }
+      ];
+      casks = [
+        "fltman/tap/jammer" # Jämmer, transcript-based podcast editor
+      ];
+    };
+
     # Build the x86_64-linux hosts on server-main-elis, see
     # modules/darwin/base/nix. Needs ~/.ssh/nix-builder to exist.
     base.nix.remoteBuilds = true;
