@@ -6,6 +6,6 @@
 pkgs.vscode-utils.extensionFromVscodeMarketplace {
   publisher = "Vue";
   name = "volar";
-  version = "3.3.14";
-  sha256 = "sha256-KXaIv9g4s+9KbWGEXWtEZHS4aeBceAzXKTa2n8g1A40=";
+  version = "3.4.1";
+  sha256 = "sha256-dgVX5lmpAy4wccAeC6tBC6nycNya00Mz3tW/1NrAnJY=";
 }
