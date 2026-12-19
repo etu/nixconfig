@@ -15,7 +15,7 @@ name: 'Workflow: Generate Host Matrix 🖥️'
 
 jobs:
   generate:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     outputs:
       matrix: ${{ steps.set.outputs.matrix }}
     steps:
@@ -43,7 +43,7 @@ jobs:
           matrix=$(jq -nc --argjson nixos "$nixos" --argjson darwin "$darwin" '
             [$nixos[] | {
               hostname: .,
-              runner: "ubuntu-24.04",
+              runner: "ubuntu-26.04",
               system: "x86_64-linux",
               attr: "nixosConfigurations.\(.).config.system.build.toplevel"
             }] + [$darwin[] | {
