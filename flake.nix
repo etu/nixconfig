@@ -79,8 +79,14 @@
     # with my own attributes.
     inputs.nixpkgs.lib.attrsets.recursiveUpdate
 
-      # Load blueprint.
-      (inputs.blueprint { inherit inputs systems; })
+      # Load blueprint. Passing the source as a path (instead of the default
+      # `inputs.self`) makes blueprint export modules as paths rather than
+      # store path strings, which `nix flake check` on Determinate Nix
+      # rejects ("isFunctionOrAttrs" failed).
+      (inputs.blueprint {
+        inherit inputs systems;
+        prefix = ./.;
+      })
 
       # And declare my own things that gets recursively merged with
       # blueprint so they don't overwrite each other.

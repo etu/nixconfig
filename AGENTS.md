@@ -26,7 +26,7 @@ flake outputs.
 
 | Path | Description |
 |------|-------------|
-| `flake.nix` | Main flake definition: inputs, blueprint wiring (with an explicit `systems` list, since nixpkgs 26.11 dropped `x86_64-darwin` from blueprint's defaults), deploy-rs nodes, and the live-iso package alias |
+| `flake.nix` | Main flake definition: inputs, blueprint wiring (with an explicit `systems` list, since nixpkgs 26.11 dropped `x86_64-darwin` from blueprint's defaults, and `prefix = ./.`, so modules are exported as paths rather than store path strings, which Determinate Nix's `nix flake check` rejects), deploy-rs nodes, and the live-iso package alias |
 | `flake.lock` | Locked versions of all flake inputs |
 | `pubkeys.nix` | All SSH public keys for users and host systems — standalone, no imports; also the Nix remote builder keys (`builders` for the Mac's builder client key and `builderHostKeys` for the base64 host keys) |
 | `secrets-registry.nix` | **Single source of truth** for all agenix secrets: file path, owner/path/symlink options, and the list of host keys allowed to decrypt each secret |
@@ -569,6 +569,14 @@ These patterns have caused evaluation or build failures in past upgrades:
   workflow files by adding `with: nix-package-url:` to the
   `nix-installer-action` step — see the *Pinning the Nix version in CI*
   section under CI/CD Workflows for the exact snippet.
+  - Example: Determinate Nix's `nix flake check` validates `nixosModules`,
+    `darwinModules` and `homeModules` with flake-schemas' `isFunctionOrAttrs`
+    check, which imports path values but rejects strings. Blueprint exported
+    modules as store path strings while its `src` was `inputs.self`, so every
+    module not wrapped in publisher args failed. Passing `prefix = ./.` to
+    blueprint in `flake.nix` makes them paths. The local (upstream) Nix doesn't
+    run this check, so test with
+    `builtins.isPath m || builtins.isAttrs m || builtins.isFunction m`.
 
 ---
 
