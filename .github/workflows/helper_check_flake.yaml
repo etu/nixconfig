@@ -26,8 +26,6 @@ jobs:
           ref: ${{ inputs.branch }}
       - uses: wimpysworld/nothing-but-nix@v12
       - uses: DeterminateSystems/nix-installer-action@v23
-        with:
-          nix-package-url: https://releases.nixos.org/nix/nix-2.31.3/nix-2.31.3-x86_64-linux.tar.xz
       - uses: cachix/cachix-action@v18
         with:
           name: etu

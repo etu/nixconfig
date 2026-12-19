@@ -348,6 +348,14 @@ nixpkgs provides. Apply the `with:` block to all seven workflow files that
 use `nix-installer-action`. In `helper_cache_hosts.yaml` the tarball name uses
 `${{ matrix.system }}` instead of `x86_64-linux`, since it also runs on macOS. Remove it again once the upstream issue is resolved.
 
+No pin is set at the moment. Don't leave one in place for long: the installer
+still sets up current Determinate Nixd and writes its current `nix.conf`
+next to the pinned upstream Nix, and that config moves on. In December 2026 a
+2.31.3 pin (kept since March) broke every job at the `cachix-action` step
+with "unknown experimental feature 'cnsa'" warnings followed by
+"error: public key is not valid", because the old Nix couldn't parse the
+config's newer settings and key format.
+
 ### Required GitHub Secrets
 
 | Secret | Used by |
