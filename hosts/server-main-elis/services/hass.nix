@@ -7,6 +7,16 @@
   virtualisation.podman.autoPrune.enable = true;
   virtualisation.podman.autoPrune.flags = [ "--all" ];
 
+  # Let Apple Home on the LAN discover and reach Home Assistant's HomeKit
+  # integration. Each HomeKit entry in Home Assistant listens on its own port.
+  networking.firewall.interfaces.eno1 = {
+    allowedTCPPorts = [
+      21064 # HASS Bridge
+      21065 # LG TV (separate accessory)
+    ];
+    allowedUDPPorts = [ 5353 ]; # mDNS
+  };
+
   virtualisation.oci-containers.containers = {
     home-assistant = {
       environment.TZ = config.time.timeZone;
